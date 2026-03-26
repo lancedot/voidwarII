@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>虚空岛屿 — 位面征服</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HUD -->
+<header class="hud">
+  <div class="hud-left">
+    <span class="hud-title">⚡ 虚空岛屿</span>
+  </div>
+  <div class="hud-center">
+    <span id="round-display" class="hud-round">第 1 / 4 关</span>
+    <span id="enemy-name-display" class="hud-enemy-name"></span>
+  </div>
+  <div class="hud-right">
+    <span class="gold-icon">🪙</span>
+    <span id="gold-display" class="hud-gold">5</span>
+    <span id="score-display" class="hud-score">积分: 0</span>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="game-main">
+
+  <!-- Player Island -->
+  <section class="island-section player-section">
+    <h2 class="section-title">🏝️ 我的岛屿</h2>
+    <div class="island-grid" id="player-grid"></div>
+    <div class="synergy-panel" id="player-synergies">
+      <span class="synergy-empty">放置地块以激活羁绊</span>
+    </div>
+  </section>
+
+  <!-- Center Panel -->
+  <section class="center-panel">
+    <div id="phase-display" class="phase-display">准备阶段</div>
+
+    <canvas id="battle-canvas" class="battle-canvas hidden" width="480" height="300"></canvas>
+
+    <div id="action-panel" class="action-panel">
+      <button class="btn-battle" id="btn-battle" onclick="startBattle()">⚔️ 出征！</button>
+      <p class="hint-text" id="hint-text">从市场选一块地，放置到你的岛屿上</p>
+    </div>
+
+    <div id="result-panel" class="result-panel hidden">
+      <div id="result-title" class="result-title"></div>
+      <div id="result-desc" class="result-desc"></div>
+      <button class="btn-next" id="btn-next" onclick="nextRound()">继续 →</button>
+    </div>
+  </section>
+
+  <!-- Enemy Island -->
+  <section class="island-section enemy-section">
+    <h2 class="section-title" id="enemy-section-title">👁️ 敌方岛屿</h2>
+    <div class="island-grid enemy-grid" id="enemy-grid"></div>
+    <div class="synergy-panel" id="enemy-synergies"></div>
+    <div class="enemy-desc" id="enemy-desc"></div>
+  </section>
+
+</main>
+
+<!-- Market -->
+<footer class="market-footer" id="market-footer">
+  <div class="market-header">
+    <span class="market-title">🛒 位面市场</span>
+    <span class="market-info">选购地块放置到岛屿 · 金币足够可多次购买 · 点击已有地块右上角 ✕ 可摧毁</span>
+    <button class="btn-refresh" onclick="refreshMarketTiles(false)">🔄 刷新 (1🪙)</button>
+  </div>
+  <div class="market-tiles" id="market-tiles"></div>
+</footer>
+
+<!-- Victory Overlay -->
+<div id="victory-overlay" class="overlay hidden">
+  <div class="overlay-content">
+    <div class="overlay-emoji">🏆</div>
+    <h1 class="overlay-title">位面征服！</h1>
+    <p class="overlay-desc">你击败了位面意志，成功夺取了这片位面！旅法师的传说将永远流传。</p>
+    <p class="overlay-score" id="final-score"></p>
+    <button class="btn-play-again" onclick="restartGame()">再次挑战</button>
+  </div>
+</div>
+
+<!-- Defeat Overlay -->
+<div id="defeat-overlay" class="overlay hidden">
+  <div class="overlay-content defeat">
+    <div class="overlay-emoji">💔</div>
+    <h1 class="overlay-title">岛屿陨落</h1>
+    <p class="overlay-desc">你的军队被彻底击溃。但旅法师不会就此放弃……</p>
+    <button class="btn-play-again" onclick="restartGame()">重新挑战</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="mutation-toast" class="mutation-toast hidden">
+  <span id="mutation-toast-text"></span>
+</div>
+
+<script src="data.js"></script>
+<script src="battle.js"></script>
+<script src="visualizer.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
